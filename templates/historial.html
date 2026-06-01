@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Historial Inspecciones</title>
+</head>
+<body>
+
+<h2>Historial de Inspecciones</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>OT</th>
+        <th>TAG</th>
+        <th>Área</th>
+        <th>Fecha</th>
+        <th>Descripción</th>
+    </tr>
+
+    {% for row in datos %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+        <td>{{ row[5] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+<a href="/">Volver</a>
+
+</body>
+</html>

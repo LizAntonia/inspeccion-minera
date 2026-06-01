@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Inspección Minera</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h2, h3 {
+    text-align: center;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0 12px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #1f3b4d;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0f2533;
+}
+
+.section {
+    margin-top: 20px;
+    border-top: 2px solid #ddd;
+    padding-top: 15px;
+}
+
+.checkbox-group label {
+    display: block;
+    font-weight: normal;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>APP DE INSPECCIÓN MINERA</h2>
+<h3>FORMATO INSPECCIÓN MECÁNICA</h3>
+
+<form method="POST" action="/guardar" enctype="multipart/form-data">
+
+<!-- DATOS GENERALES -->
+<div class="section">
+<h3>DATOS GENERALES</h3>
+
+<label>Orden de trabajo (OT)</label>
+<input type="text" name="ot">
+
+<label>Fecha de inspección</label>
+<input type="date" name="fecha">
+
+<label>Inspector</label>
+<input type="text" name="inspector" value="Benjamin Reynuaba">
+
+<label>Área</label>
+<select name="area">
+<option>Chancado</option>
+<option>Molienda</option>
+<option>Flotación</option>
+<option>Remolienda</option>
+<option>Espesador</option>
+<option>Filtrado</option>
+</select>
+
+<label>Equipo (TAG)</label>
+<input type="text" name="tag_equipo">
+
+<label>Nombre del equipo</label>
+<input type="text" name="nombre_equipo">
+</div>
+
+<!-- EVALUACIÓN -->
+<div class="section">
+<h3>EVALUACIÓN DEL EQUIPO</h3>
+
+<label>Estado estructural</label>
+<select name="estado_estructural">
+<option>Bueno</option>
+<option>Regular</option>
+<option>Malo</option>
+</select>
+
+<label>Deformaciones</label>
+<select name="deformaciones">
+<option>Sí</option>
+<option>No</option>
+<option>N/A</option>
+</select>
+
+<label>Corrosión activa</label>
+<select name="corrosion">
+<option>Sí</option>
+<option>No</option>
+<option>N/A</option>
+</select>
+
+<label>Desgaste significativo</label>
+<select name="desgaste">
+<option>Sí</option>
+<option>No</option>
+<option>N/A</option>
+</select>
+
+<label>Pernadura</label>
+<select name="pernadura">
+<option>Buena</option>
+<option>Regular</option>
+<option>Mala</option>
+</select>
+
+<label>Soldadura</label>
+<select name="soldadura">
+<option>Buena</option>
+<option>Regular</option>
+<option>Mala</option>
+</select>
+
+<label>Fugas de material</label>
+<select name="fugas">
+<option>Sí</option>
+<option>No</option>
+<option>N/A</option>
+</select>
+
+<label>Filtraciones</label>
+<select name="filtraciones">
+<option>Sí</option>
+<option>No</option>
+<option>N/A</option>
+</select>
+
+<label>Acumulación de material</label>
+<select name="acumulacion">
+<option>Sí</option>
+<option>No</option>
+<option>N/A</option>
+</select>
+
+<label>Reparaciones anteriores visibles</label>
+<select name="reparaciones">
+<option>Sí</option>
+<option>No</option>
+<option>N/A</option>
+</select>
+
+<label>Operatividad</label>
+<select name="operatividad">
+<option>Operativo</option>
+<option>Operativo con observaciones</option>
+<option>Requiere intervención</option>
+<option>STAND BY</option>
+</select>
+
+</div>
+
+<!-- OBSERVACIONES -->
+<div class="section">
+<h3>OBSERVACIONES ESPECÍFICAS</h3>
+
+<label>Observación libre</label>
+<textarea name="descripcion"></textarea>
+
+<label>Equipo relacionado</label>
+<input type="text" name="equipo_relacionado">
+
+<label>Ubicación exacta</label>
+<input type="text" name="ubicacion">
+</div>
+
+<!-- RECOMENDACIONES -->
+<div class="section">
+<h3>RECOMENDACIONES</h3>
+
+<div class="checkbox-group">
+
+<label><input type="checkbox" name="recomendaciones" value="Limpieza programada"> Limpieza programada</label>
+<label><input type="checkbox" name="recomendaciones" value="Verificación de TAG"> Verificación de TAG</label>
+<label><input type="checkbox" name="recomendaciones" value="Inspección de filtraciones"> Inspección de filtraciones</label>
+<label><input type="checkbox" name="recomendaciones" value="Ajuste de pernadura"> Ajuste de pernadura</label>
+<label><input type="checkbox" name="recomendaciones" value="Reparación de soldadura"> Reparación de soldadura</label>
+<label><input type="checkbox" name="recomendaciones" value="Monitoreo de desgaste"> Monitoreo de desgaste</label>
+<label><input type="checkbox" name="recomendaciones" value="Reparación estructural"> Reparación estructural</label>
+<label><input type="checkbox" name="recomendaciones" value="Seguimiento próxima inspección"> Seguimiento próxima inspección</label>
+<label><input type="checkbox" name="recomendaciones" value="Otra recomendación"> Otra recomendación</label>
+
+</div>
+</div>
+
+<!-- DETALLES -->
+<div class="section">
+<h3>DETALLES</h3>
+<textarea name="detalles"></textarea>
+</div>
+
+<!-- FOTOS -->
+<div class="section">
+<h3>REGISTRO FOTOGRÁFICO</h3>
+
+<label>Foto 1</label>
+<input type="file" name="foto1">
+
+<label>Foto 2</label>
+<input type="file" name="foto2">
+
+<label>Foto 3</label>
+<input type="file" name="foto3">
+
+<label>Foto 4</label>
+<input type="file" name="foto4">
+</div>
+
+<!-- FIRMA -->
+<div class="section">
+<h3>FIRMA</h3>
+
+<label>Nombre inspector</label>
+<input type="text" name="firma">
+</div>
+
+<button type="submit">Guardar Informe</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
